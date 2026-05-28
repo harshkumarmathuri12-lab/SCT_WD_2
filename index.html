@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="A responsive dark theme stopwatch with lap tracking and keyboard support."
+    />
+    <title>Stopwatch Web Application</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <main class="app-shell" aria-labelledby="app-title">
+      <section class="stopwatch-panel">
+        <div class="panel-header">
+          <div>
+            <p class="eyebrow">Precision timer</p>
+            <h1 id="app-title">Stopwatch</h1>
+          </div>
+          <div class="status-pill" id="status-pill" aria-live="polite">
+            Ready
+          </div>
+        </div>
+
+        <div class="timer-wrap" aria-live="polite" aria-atomic="true">
+          <div class="timer-display" id="timer-display">00:00:00<span>.000</span></div>
+          <p class="hint">
+            Space starts or pauses, L records a lap, R resets.
+          </p>
+        </div>
+
+        <div class="controls" aria-label="Stopwatch controls">
+          <button class="control-button primary" id="start-btn" type="button">
+            Start
+          </button>
+          <button class="control-button" id="pause-btn" type="button" disabled>
+            Pause
+          </button>
+          <button class="control-button" id="lap-btn" type="button" disabled>
+            Lap
+          </button>
+          <button class="control-button danger" id="reset-btn" type="button" disabled>
+            Reset
+          </button>
+        </div>
+      </section>
+
+      <section class="laps-panel" aria-labelledby="laps-title">
+        <div class="laps-header">
+          <div>
+            <p class="eyebrow">Session history</p>
+            <h2 id="laps-title">Lap Times</h2>
+          </div>
+          <span class="lap-count" id="lap-count">0 laps</span>
+        </div>
+
+        <ol class="laps-list" id="laps-list" aria-live="polite">
+          <li class="empty-state" id="empty-state">
+            Your lap times will appear here.
+          </li>
+        </ol>
+      </section>
+    </main>
+
+    <script src="script.js"></script>
+  </body>
+</html>
