@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta
       name="description"
-      content="ChronoFlow Stopwatch is a premium responsive stopwatch with animated progress, laps, themes, and local best-lap storage."
+      content="ChronoFlow Stopwatch is a premium responsive stopwatch with animated progress, laps, themes, sound controls, and local best-lap storage."
     />
     <title>ChronoFlow Stopwatch</title>
     <link rel="stylesheet" href="style.css" />
@@ -20,6 +20,16 @@
           </div>
 
           <div class="switches" aria-label="App settings">
+            <button
+              class="icon-button"
+              id="sound-toggle"
+              type="button"
+              aria-pressed="true"
+              aria-label="Sound on"
+              title="Toggle sound effects"
+            >
+              <span aria-hidden="true">♪</span>
+            </button>
             <button
               class="icon-button"
               id="mode-toggle"

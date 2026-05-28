@@ -11,6 +11,7 @@ ChronoFlow Stopwatch is a modern, GitHub Pages-ready stopwatch web application b
 - Prevents multiple timer loops with guarded `requestAnimationFrame` logic
 - Lap history with split times
 - Best lap saved with Local Storage
+- Sound effect toggle using the Web Audio API
 - Theme switching: Dark, Blue, and Beige
 - Dedicated dark mode toggle
 - Smooth fade, scale, hover, and button feedback animations
@@ -25,7 +26,7 @@ ChronoFlow Stopwatch is a modern, GitHub Pages-ready stopwatch web application b
 
 - `index.html` - semantic application structure
 - `style.css` - responsive glassmorphism UI, themes, and animations
-- `script.js` - stopwatch timing, controls, laps, local storage, and themes
+- `script.js` - stopwatch timing, controls, laps, local storage, sound, and themes
 - `README.md` - project documentation
 
 ## Run Locally
