@@ -5,62 +5,126 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta
       name="description"
-      content="A responsive dark theme stopwatch with lap tracking and keyboard support."
+      content="ChronoFlow Stopwatch is a premium responsive stopwatch with animated progress, laps, themes, sound controls, and local best-lap storage."
     />
-    <title>Stopwatch Web Application</title>
+    <title>ChronoFlow Stopwatch</title>
     <link rel="stylesheet" href="style.css" />
   </head>
-  <body>
-    <main class="app-shell" aria-labelledby="app-title">
-      <section class="stopwatch-panel">
-        <div class="panel-header">
+  <body data-theme="dark">
+    <main class="app" aria-labelledby="app-title">
+      <section class="hero" aria-label="Stopwatch">
+        <header class="topbar">
           <div>
-            <p class="eyebrow">Precision timer</p>
+            <p class="eyebrow">ChronoFlow</p>
             <h1 id="app-title">Stopwatch</h1>
           </div>
-          <div class="status-pill" id="status-pill" aria-live="polite">
-            Ready
+
+          <div class="switches" aria-label="App settings">
+            <button
+              class="icon-button"
+              id="sound-toggle"
+              type="button"
+              aria-pressed="true"
+              aria-label="Sound on"
+              title="Toggle sound"
+            >
+              <span aria-hidden="true">♪</span>
+            </button>
+            <button
+              class="icon-button"
+              id="mode-toggle"
+              type="button"
+              aria-pressed="true"
+              aria-label="Dark mode on"
+              title="Toggle dark mode"
+            >
+              <span aria-hidden="true">◐</span>
+            </button>
           </div>
-        </div>
+        </header>
 
-        <div class="timer-wrap" aria-live="polite" aria-atomic="true">
-          <div class="timer-display" id="timer-display">00:00:00<span>.000</span></div>
-          <p class="hint">
-            Space starts or pauses, L records a lap, R resets.
-          </p>
-        </div>
+        <section class="watch-card" aria-live="polite">
+          <div class="progress-shell">
+            <svg class="progress-ring" viewBox="0 0 260 260" aria-hidden="true">
+              <defs>
+                <linearGradient id="progress-gradient" x1="0%" y1="0%" x2="100%" y2="100%">
+                  <stop offset="0%" class="gradient-start"></stop>
+                  <stop offset="100%" class="gradient-end"></stop>
+                </linearGradient>
+              </defs>
+              <circle class="progress-track" cx="130" cy="130" r="116"></circle>
+              <circle
+                class="progress-value"
+                id="progress-value"
+                cx="130"
+                cy="130"
+                r="116"
+              ></circle>
+            </svg>
 
-        <div class="controls" aria-label="Stopwatch controls">
-          <button class="control-button primary" id="start-btn" type="button">
-            Start
-          </button>
-          <button class="control-button" id="pause-btn" type="button" disabled>
-            Pause
-          </button>
-          <button class="control-button" id="lap-btn" type="button" disabled>
-            Lap
-          </button>
-          <button class="control-button danger" id="reset-btn" type="button" disabled>
-            Reset
-          </button>
-        </div>
+            <div class="timer-face">
+              <span class="status" id="status-text">Ready</span>
+              <time class="timer" id="timer" datetime="PT0S">00:00:00<span>.000</span></time>
+              <span class="best-lap" id="best-lap">Best lap: --:--:--.---</span>
+            </div>
+          </div>
+
+          <div class="primary-actions" aria-label="Primary stopwatch controls">
+            <button class="action-button start" id="start-button" type="button">
+              Start
+            </button>
+            <button class="action-button pause" id="pause-button" type="button" disabled>
+              Pause
+            </button>
+          </div>
+
+          <div class="secondary-actions" aria-label="Secondary stopwatch controls">
+            <button class="ghost-button" id="lap-button" type="button" disabled>
+              Lap
+            </button>
+            <button class="ghost-button danger" id="reset-button" type="button" disabled>
+              Reset
+            </button>
+          </div>
+        </section>
       </section>
 
-      <section class="laps-panel" aria-labelledby="laps-title">
-        <div class="laps-header">
-          <div>
-            <p class="eyebrow">Session history</p>
-            <h2 id="laps-title">Lap Times</h2>
+      <aside class="details" aria-label="Stopwatch details">
+        <section class="settings-card" aria-labelledby="theme-title">
+          <div class="section-heading">
+            <p class="eyebrow">Appearance</p>
+            <h2 id="theme-title">Theme</h2>
           </div>
-          <span class="lap-count" id="lap-count">0 laps</span>
-        </div>
+          <div class="theme-options" role="radiogroup" aria-label="Theme selection">
+            <button class="theme-chip is-active" data-theme-option="dark" role="radio" aria-checked="true" type="button">
+              <span class="swatch dark"></span>
+              Dark
+            </button>
+            <button class="theme-chip" data-theme-option="blue" role="radio" aria-checked="false" type="button">
+              <span class="swatch blue"></span>
+              Blue
+            </button>
+            <button class="theme-chip" data-theme-option="beige" role="radio" aria-checked="false" type="button">
+              <span class="swatch beige"></span>
+              Beige
+            </button>
+          </div>
+        </section>
 
-        <ol class="laps-list" id="laps-list" aria-live="polite">
-          <li class="empty-state" id="empty-state">
-            Your lap times will appear here.
-          </li>
-        </ol>
-      </section>
+        <section class="laps-card" aria-labelledby="laps-title">
+          <div class="section-heading laps-heading">
+            <div>
+              <p class="eyebrow">Session</p>
+              <h2 id="laps-title">Lap Times</h2>
+            </div>
+            <span class="lap-counter" id="lap-counter">0</span>
+          </div>
+
+          <ol class="laps-list" id="laps-list" aria-live="polite">
+            <li class="empty-laps" id="empty-laps">Record a lap to begin your session log.</li>
+          </ol>
+        </section>
+      </aside>
     </main>
 
     <script src="script.js"></script>
