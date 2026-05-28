@@ -1,7 +1,6 @@
 const STORAGE_KEYS = {
   bestLap: "chronoflow.bestLap",
   theme: "chronoflow.theme",
-  sound: "chronoflow.sound",
 };
 
 const CIRCLE_RADIUS = 116;
@@ -20,7 +19,6 @@ const lapsList = document.getElementById("laps-list");
 const emptyLaps = document.getElementById("empty-laps");
 const lapCounter = document.getElementById("lap-counter");
 const bestLapLabel = document.getElementById("best-lap");
-const soundToggle = document.getElementById("sound-toggle");
 const modeToggle = document.getElementById("mode-toggle");
 const themeButtons = [...document.querySelectorAll("[data-theme-option]")];
 
@@ -29,9 +27,7 @@ let elapsedTime = 0;
 let animationFrameId = null;
 let running = false;
 let laps = [];
-let soundEnabled = readBoolean(STORAGE_KEYS.sound, true);
 let bestLap = Number(localStorage.getItem(STORAGE_KEYS.bestLap)) || null;
-let audioContext = null;
 
 progressValue.style.strokeDasharray = CIRCLE_CIRCUMFERENCE;
 progressValue.style.strokeDashoffset = CIRCLE_CIRCUMFERENCE;
@@ -95,7 +91,6 @@ function start() {
   startTime = performance.now() - elapsedTime;
   animationFrameId = requestAnimationFrame(tick);
   updateControls();
-  playTone(520);
 }
 
 function pause() {
@@ -107,7 +102,6 @@ function pause() {
   cancelAnimationFrame(animationFrameId);
   animationFrameId = null;
   updateControls();
-  playTone(330);
 }
 
 function reset() {
@@ -120,7 +114,6 @@ function reset() {
   renderProgress(elapsedTime);
   renderLaps();
   updateControls();
-  playTone(220);
 }
 
 function recordLap() {
@@ -145,7 +138,6 @@ function recordLap() {
   renderBestLap();
   renderLaps();
   updateControls();
-  playTone(720);
 }
 
 function renderLaps() {
@@ -208,41 +200,6 @@ function toggleDarkMode() {
   setTheme(body.dataset.theme === "dark" ? "blue" : "dark");
 }
 
-function setSound(enabled) {
-  soundEnabled = enabled;
-  localStorage.setItem(STORAGE_KEYS.sound, String(soundEnabled));
-  soundToggle.setAttribute("aria-pressed", String(soundEnabled));
-  soundToggle.setAttribute("aria-label", soundEnabled ? "Sound on" : "Sound off");
-  soundToggle.querySelector("span").textContent = soundEnabled ? "♪" : "×";
-}
-
-function playTone(frequency) {
-  if (!soundEnabled) {
-    return;
-  }
-
-  const AudioEngine = window.AudioContext || window.webkitAudioContext;
-
-  if (!AudioEngine) {
-    return;
-  }
-
-  audioContext = audioContext || new AudioEngine();
-  const oscillator = audioContext.createOscillator();
-  const gain = audioContext.createGain();
-
-  oscillator.type = "sine";
-  oscillator.frequency.value = frequency;
-  gain.gain.setValueAtTime(0.0001, audioContext.currentTime);
-  gain.gain.exponentialRampToValueAtTime(0.08, audioContext.currentTime + 0.015);
-  gain.gain.exponentialRampToValueAtTime(0.0001, audioContext.currentTime + 0.12);
-
-  oscillator.connect(gain);
-  gain.connect(audioContext.destination);
-  oscillator.start();
-  oscillator.stop(audioContext.currentTime + 0.13);
-}
-
 function addPressFeedback(button) {
   button.classList.add("is-pressed");
   window.setTimeout(() => button.classList.remove("is-pressed"), 150);
@@ -295,7 +252,6 @@ lapButton.addEventListener("click", () => {
   recordLap();
 });
 
-soundToggle.addEventListener("click", () => setSound(!soundEnabled));
 modeToggle.addEventListener("click", toggleDarkMode);
 
 themeButtons.forEach((button) => {
@@ -305,7 +261,6 @@ themeButtons.forEach((button) => {
 document.addEventListener("keydown", handleKeyboard);
 
 setTheme(localStorage.getItem(STORAGE_KEYS.theme) || "dark");
-setSound(soundEnabled);
 renderBestLap();
 renderTime(elapsedTime);
 renderProgress(elapsedTime);
